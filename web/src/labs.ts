@@ -9,6 +9,8 @@ export interface LabOption {
 
 export interface LabPoint {
   time: number;
+  // Calendar date as recorded, in the same form the timeline shows it.
+  day: string;
   value: number;
 }
 
@@ -43,10 +45,11 @@ export function labPoints(labs: Observation[]): LabPoint[] {
   return labs
     .flatMap((lab) => {
       const value = lab.valueQuantity?.value;
-      const time = lab.effectiveDateTime
-        ? Date.parse(lab.effectiveDateTime)
-        : Number.NaN;
-      return value === undefined || Number.isNaN(time) ? [] : [{ time, value }];
+      const recorded = lab.effectiveDateTime ?? "";
+      const time = Date.parse(recorded);
+      return value === undefined || Number.isNaN(time)
+        ? []
+        : [{ time, day: recorded.slice(0, 10), value }];
     })
     .sort((a, b) => a.time - b.time);
 }

@@ -68,3 +68,13 @@ describe("labPoints", () => {
     );
   });
 });
+
+describe("labPoints dates", () => {
+  it("keeps the recorded calendar date when UTC would be the next day", () => {
+    const [point] = labPoints([
+      lab("1", "A", "Glucose", 90, "2021-09-28T22:30:00-04:00"),
+    ]);
+
+    expect(point.day).toBe("2021-09-28");
+  });
+});

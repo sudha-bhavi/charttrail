@@ -14,7 +14,6 @@ import type { Observation } from "./fhir";
 import { labOptions, labPoints } from "./labs";
 import type { LabPoint } from "./labs";
 
-const formatDay = (time: number) => new Date(time).toISOString().slice(0, 10);
 
 interface Props {
   patientId: string;
@@ -81,8 +80,8 @@ export default function LabChart({ patientId, labs }: Props) {
       {option && first && latest && !loading && (
         <>
           <p className="muted">
-            {points.length} results from {formatDay(first.time)} to{" "}
-            {formatDay(latest.time)}. Latest: {latest.value} {unit}
+            {points.length} results from {first.day} to{" "}
+            {latest.day}. Latest: {latest.value} {unit}
           </p>
           <ResponsiveContainer width="100%" height={320}>
             <LineChart
@@ -105,7 +104,9 @@ export default function LabChart({ patientId, labs }: Props) {
                 width={90}
               />
               <Tooltip
-                labelFormatter={(label) => formatDay(Number(label))}
+                labelFormatter={(label) =>
+                  points.find((p) => p.time === Number(label))?.day ?? ""
+                }
                 formatter={(value) => [`${value} ${unit}`, option.display]}
                 contentStyle={{
                   background: "var(--chart-tooltip-bg)",
