@@ -6,6 +6,10 @@ A FHIR R4 patient timeline and search API. It imports synthetic [Synthea](https:
 
 > All data is synthetic. No real patient data is used.
 
+## Demo
+
+![ChartTrail demo: patient search, timeline, lab trend chart and CapabilityStatement](docs/demo.gif)
+
 ## Screenshots
 
 ![Patient timeline](docs/screenshots/timeline.png)
